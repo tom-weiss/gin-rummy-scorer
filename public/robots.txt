@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tom-weiss.github.io/gin-rummy-scorer/sitemap.xml

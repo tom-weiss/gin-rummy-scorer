@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Gin Rummy Scorer">
+  <rect width="512" height="512" rx="110" fill="#2b6d5f" />
+  <rect x="72" y="72" width="368" height="368" rx="84" fill="#255d52" />
+
+  <g transform="translate(160 124) rotate(-10)">
+    <rect width="196" height="272" rx="20" fill="#fefefe" />
+    <rect x="14" y="14" width="168" height="244" rx="14" fill="#f6f7f5" />
+    <text x="34" y="60" font-size="44" font-family="Trebuchet MS, sans-serif" fill="#21493f">G</text>
+    <text x="138" y="238" font-size="44" font-family="Trebuchet MS, sans-serif" fill="#21493f" transform="rotate(180 138 238)">G</text>
+    <text x="100" y="158" text-anchor="middle" font-size="72" font-family="Trebuchet MS, sans-serif" fill="#21493f">G</text>
+  </g>
+
+  <g transform="translate(236 116) rotate(9)">
+    <rect width="196" height="272" rx="20" fill="#fefefe" />
+    <rect x="14" y="14" width="168" height="244" rx="14" fill="#f6f7f5" />
+    <text x="34" y="60" font-size="44" font-family="Trebuchet MS, sans-serif" fill="#a33f3f">R</text>
+    <text x="138" y="238" font-size="44" font-family="Trebuchet MS, sans-serif" fill="#a33f3f" transform="rotate(180 138 238)">R</text>
+    <text x="100" y="158" text-anchor="middle" font-size="72" font-family="Trebuchet MS, sans-serif" fill="#a33f3f">R</text>
+  </g>
+</svg>
