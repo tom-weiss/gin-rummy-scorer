@@ -84,4 +84,54 @@ describe('App', () => {
 
     expect(screen.getByRole('heading', { name: "Tom knocked: choose Tom's deadwood" })).toBeInTheDocument();
   });
+
+  it('resumes a saved game from local storage', () => {
+    window.localStorage.setItem(
+      'gin-rummy-scorer-resume-state',
+      JSON.stringify({
+        config: {
+          targetScore: 100,
+          knockLimit: 10,
+          ginBonus: 25,
+          undercutBonus: 10,
+          playerNames: ['Tom', 'Jane'],
+          firstDealerIndex: 0,
+        },
+        hands: [
+          {
+            handNumber: 1,
+            dealerIndex: 0,
+            action: 'gin',
+            actorIndex: 0,
+            deadwood: [0, 0],
+            awardedToIndex: 0,
+            awardedPoints: 35,
+            undercut: false,
+            totalsAfterHand: [35, 0],
+          },
+        ],
+        totals: [35, 0],
+        ui: {
+          screen: 'hand',
+          currentDealerIndex: 1,
+          pendingKnockerIndex: null,
+          pendingDeadwood: [0, 0],
+        },
+      }),
+    );
+
+    render(<App />);
+
+    const resumeButton = screen.getByRole('button', { name: 'Resume' });
+    expect(resumeButton).toBeEnabled();
+
+    fireEvent.click(resumeButton);
+
+    expect(screen.getByRole('heading', { name: 'Hand 2: Jane deals' })).toBeInTheDocument();
+    const scoreRibbon = screen.getByLabelText('Running scores');
+    expect(within(scoreRibbon).getByText('Tom')).toBeInTheDocument();
+    expect(within(scoreRibbon).getByText('Jane')).toBeInTheDocument();
+    expect(within(scoreRibbon).getByText('35')).toBeInTheDocument();
+    expect(within(scoreRibbon).getByText('0')).toBeInTheDocument();
+  });
 });

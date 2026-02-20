@@ -288,6 +288,10 @@ function buildStateAfterHand(
   };
 }
 
+function isConfigWithoutProgress(state: GameState): boolean {
+  return state.ui.screen === 'config' && state.hands.length === 0 && state.totals[0] === 0 && state.totals[1] === 0;
+}
+
 function App() {
   const [bootState] = useState(() => getBootState());
   const [savedGameState, setSavedGameState] = useState<GameState | null>(bootState.savedGameState);
@@ -310,14 +314,7 @@ function App() {
 
   useEffect(() => {
     try {
-      if (
-        gameState.ui.screen === 'config' &&
-        gameState.hands.length === 0 &&
-        gameState.totals[0] === 0 &&
-        gameState.totals[1] === 0
-      ) {
-        window.localStorage.removeItem(STORAGE_RESUME_KEY);
-        setSavedGameState(null);
+      if (isConfigWithoutProgress(gameState)) {
         return;
       }
 
@@ -603,6 +600,13 @@ function App() {
 
   function newGame() {
     setKnockError(null);
+    setSavedGameState(null);
+
+    try {
+      window.localStorage.removeItem(STORAGE_RESUME_KEY);
+    } catch {
+      // Ignore storage failures in unsupported contexts.
+    }
 
     applyGameUpdate((currentState) => createInitialGameState(currentState.config));
   }
